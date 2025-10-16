@@ -1,0 +1,37 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>seriously HELP</title>
+</head>
+<body>
+    <h1>seriously HELP</h1>
+    <button onclick="connectBluetooth()">Click me for help</button>
+        <br><br>
+        <label for="pairedDevices">Paired Devices:</label>
+        <select id="pairedDevices">
+            <option>No device paired</option>
+        </select>
+        <br><br>
+        <label for="deviceData">Device Data:</label>
+        <textarea id="deviceData" rows="6" cols="4" readonly></textarea>
+        <br><br>
+        <label for="statusData">Status Message:</label>
+        <textarea id="statusData" rows="2" cols="40" readonly></textarea>
+        <br><br>
+        <label for="emergencyPhone">Emergency Contact Phone:</label>
+        <input type="tel" id="emergencyPhone" placeholder="Enter phone number">
+        <button id="savePhone" onclick="savePhoneNumber()">Save Number</button>
+        <div id="phoneStatus" style="color: green; margin-top: 5px;"></div>
+    <script src="bluetooth.js"></script>
+    <script>
+        function savePhoneNumber() {
+            const phoneNumber = document.getElementById('emergencyPhone').value;
+            // Here you would typically save the phone number to the device's storage or send it to a server
+            document.getElementById('phoneStatus').innerText = 'Phone number saved: ' + phoneNumber;
+            // For demonstration, we will just redirect to a sms link
+            window.location.href = "sms:" + phoneNumber + "?body=Emergency!";
+        }
+    </script>
+</body>
+</html>
